@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kino: filmes, séries e canais em um lugar só</title>
+<meta name="description" content="Baixe o Kino para Android TV, Mac, Windows e Linux.">
+<meta name="theme-color" content="#0E1015">
+<meta property="og:title" content="Kino">
+<meta property="og:description" content="Filmes, séries e canais em um lugar só.">
+<meta property="og:image" content="https://jrbatata.github.io/kino/img/inicio.jpg">
+<link rel="icon" href="img/kino.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#0E1015;--surface:#1A1D24;--line:rgba(255,255,255,.12);--text:#fff;--soft:#B3B3B3;--ease:cubic-bezier(.32,.72,0,1);color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{overflow-x:clip;scroll-behavior:smooth;background:var(--bg)}
+body{font:400 17px/1.5 -apple-system,BlinkMacSystemFont,Inter,"Segoe UI",sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 48px);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+.logo{display:flex;align-items:center;gap:10px;font:800 26px/1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.logo img{width:40px;height:40px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap;transition:background-color .18s,color .18s,transform .16s}
+.pill:active{transform:scale(.98)}
+.pill svg{width:20px;height:20px;flex:none}
+.pill.main{background:#fff;color:#111}
+.pill.small{min-height:40px;padding:0 18px;font-size:15px}
+@media(hover:hover){.pill:hover{background:#fff;color:#111}.pill.main:hover{background:#E5E5EA}}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.hero{text-align:center;padding:56px 0 0;position:relative}
+.hero::before{content:"";position:absolute;inset:-120px calc(50% - 50vw) 20%;background:url(img/inicio.jpg) center/cover;filter:blur(90px) saturate(1.6);opacity:.38;z-index:-1;-webkit-mask:linear-gradient(#000 40%,transparent);mask:linear-gradient(#000 40%,transparent)}
+h1{font-size:clamp(38px,6.4vw,68px);line-height:1.05;letter-spacing:-.03em;font-weight:700;text-wrap:balance;max-width:13em;margin-inline:auto}
+.hero p{color:#D1D1D6;font-size:20px;max-width:34em;margin:20px auto 32px;text-wrap:pretty}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.shot{border-radius:16px;box-shadow:0 0 0 1px var(--line),0 32px 80px rgba(0,0,0,.5);width:100%}
+.hero .shot{margin-top:56px}
+section{padding:112px 0 0}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.12;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+.row{display:grid;grid-template-columns:5fr 8fr;gap:56px;align-items:center}
+.row.flip{grid-template-columns:8fr 5fr}.row.flip .shot{order:-1}
+.row p,.lead{color:var(--soft);margin-top:14px;text-wrap:pretty;max-width:32em}
+.list{list-style:none;padding:0;margin-top:32px;background:var(--surface);border-radius:20px}
+.list li{display:grid;grid-template-columns:32px 1fr auto;gap:20px;align-items:center;padding:20px 24px}
+.list li+li{border-top:1px solid rgba(255,255,255,.08)}
+.list svg.os{width:28px;height:28px;fill:#D1D1D6}
+.list b{font-weight:600;font-size:18px;display:block}
+.list small{color:var(--soft);font-size:15px;display:block;text-wrap:pretty}
+.soon{color:#8E8E93;font-size:15px;font-weight:500;padding-right:8px}
+details{border-top:1px solid var(--line);padding:18px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border:solid #8E8E93;border-width:0 2px 2px 0;transform:rotate(45deg);margin:4px 4px 0;transition:transform .18s}
+details[open] summary::after{transform:rotate(225deg);margin-top:9px}
+details p{color:var(--soft);margin-top:10px;max-width:44em}
+footer{color:#8E8E93;font-size:14px;padding:72px 0 48px;max-width:52em}
+footer p+p{margin-top:10px}
+@media(max-width:800px){section{padding-top:80px}.row,.row.flip{grid-template-columns:1fr;gap:28px}.row.flip .shot{order:0}.hero{padding-top:32px}.hero p{font-size:18px}}
+@media(max-width:560px){.wrap{width:calc(100% - 32px)}.list li{grid-template-columns:28px 1fr;gap:6px 16px;padding:18px}.list li>:last-child{grid-column:2;justify-self:start;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><img src="img/kino.png" alt="">Kino</a>
+  <a class="pill small" href="#baixar">Baixar</a>
+</header>
+
+<main>
+<div class="hero">
+  <h1>Filmes, séries e canais em um lugar só.</h1>
+  <p>Na TV ou no computador, com a mesma conta. Você para em uma tela e continua na outra.</p>
+  <div class="actions">
+    <a class="pill main" id="principal" href="#baixar">Escolher versão</a>
+    <a class="pill" id="outras" href="#baixar" hidden>Outras versões</a>
+  </div>
+  <img class="shot" src="img/inicio.jpg" width="1440" height="900" alt="Início do Kino no computador, com Harry Potter no destaque">
+</div>
+
+<section class="row">
+  <div><h2>Feito para o controle remoto</h2><p>Na Android TV, tudo se move com as setas. O card em foco cresce e já conta o que você precisa saber para escolher.</p></div>
+  <img class="shot" loading="lazy" src="img/tv.jpg" width="1920" height="1080" alt="Kino na Android TV, com o Top 10 de filmes e de séries">
+</section>
+
+<section class="row flip">
+  <div><h2>É só apertar play</h2><p>O Kino escolhe a melhor fonte para a sua internet e começa dublado quando existe. Trocar para o original ou legendado leva um clique.</p></div>
+  <img class="shot" loading="lazy" src="img/player.jpg" width="1440" height="900" alt="Player do Kino com os atalhos Original e Dublado">
+</section>
+
+<section id="baixar">
+  <h2>Baixar o Kino</h2>
+  <p class="lead" id="versao">O app avisa quando sai uma versão nova.</p>
+  <ul class="list">
+    <li data-os="android"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2H9v-2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v10h18V6H3Z"/></svg><div><b>Android TV</b><small>Para Google TV, Fire TV e TV Box. Arquivo APK.</small></div><span class="soon">Em breve</span></li>
+    <li data-os="mac"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10h2v1.5a1.5 1.5 0 0 1-1.5 1.5h-19A1.5 1.5 0 0 1 1 17.5V16h2V6a2 2 0 0 1 2-2Zm0 2v10h14V6H5Z"/></svg><div><b>Mac</b><small>Para Macs com chip Apple (M1 ou mais novo).</small></div><a class="pill small" href="https://github.com/jrbatata/kino-desktop/releases/download/0.1.46-beta/Kino-macOS-arm64-0.1.46-beta.dmg">Baixar</a></li>
+    <li data-os="windows"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h9.4v8.6H2V3Zm10.6 0H22v8.6h-9.4V3ZM2 12.8h9.4V21H2v-8.2Zm10.6 0H22V21h-9.4v-8.2Z"/></svg><div><b>Windows</b><small>Para Windows 10 e 11, 64 bits.</small></div><span class="soon">Em breve</span></li>
+    <li data-os="linux"><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v12h18V6H3Zm3.2 2.3L10.4 12l-4.2 3.7-1.3-1.5L7.4 12 4.9 9.8l1.3-1.5ZM11 14h6v2h-6v-2Z"/></svg><div><b>Linux</b><small>Para Ubuntu 24.04, Debian 13 ou mais novos. Pacote DEB.</small></div><span class="soon">Em breve</span></li>
+    <li><svg class="os" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-6v2H9v-2H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm0 2v10h18V6H3Z"/></svg><div><b>TVs LG e Samsung</b><small>Primeiro LG, depois Samsung.</small></div><span class="soon">Em breve</span></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Como instalar</h2>
+  <div style="margin-top:28px">
+  <details><summary>Na Android TV</summary><p>Instale o app Downloader pela loja da TV, abra o endereço jrbatata.github.io/kino e baixe o APK. Na primeira vez, a TV pede para liberar a instalação de apps fora da loja.</p></details>
+  <details><summary>No Mac</summary><p>Abra o arquivo e arraste o Kino para Aplicativos. O app não é assinado pela Apple. Se o Mac bloquear a primeira abertura, vá em Ajustes do Sistema, Privacidade e Segurança, e clique em "Abrir Mesmo Assim".</p></details>
+  <details><summary>No Windows</summary><p>Abra o instalador. Se o Windows mostrar um aviso azul, clique em "Mais informações" e depois em "Executar assim mesmo". O aviso aparece porque o app não tem assinatura paga.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>O Kino não hospeda, não vende e não distribui conteúdo. Ele organiza e toca o que vem das fontes que você adiciona.</p>
+  <p>Baseado no <a href="https://github.com/NuvioMedia">Nuvio</a>, com licença GPL v3. Não é um projeto oficial do Nuvio. Código: <a href="https://github.com/jrbatata/kino-tv">Android TV</a> e <a href="https://github.com/jrbatata/kino-desktop">computador</a>. Capas e informações do <a href="https://www.themoviedb.org">TMDB</a>, que não apoia nem certifica este app.</p>
+</footer>
+</div>
+<script>
+// Procura o instalador mais novo de cada sistema nas versões publicadas no GitHub.
+const FILES = {
+  android: ['kino-tv', /universal.*\.apk$/i], mac: ['kino-desktop', /\.dmg$/i],
+  windows: ['kino-desktop', /\.msi$/i], linux: ['kino-desktop', /\.deb$/i]
+};
+const NAMES = { android: 'Android TV', mac: 'Mac', windows: 'Windows', linux: 'Linux' };
+const ua = navigator.userAgent;
+const mine = /Android/.test(ua) ? 'android' : /iPhone|iPad/.test(ua) ? null : /Mac/.test(ua) ? 'mac'
+  : /Windows/.test(ua) ? 'windows' : /Linux/.test(ua) ? 'linux' : null;
+const releases = {};
+const load = repo => releases[repo] || (releases[repo] = fetch(`https://api.github.com/repos/jrbatata/${repo}/releases?per_page=10`)
+  .then(r => r.ok ? r.json() : []).catch(() => []));
+const promote = (os, url) => {
+  if (os !== mine) return;
+  const main = document.getElementById('principal');
+  main.href = url; main.textContent = 'Baixar para ' + NAMES[os];
+  document.getElementById('outras').hidden = false;
+};
+for (const [os, [repo, pattern]] of Object.entries(FILES)) {
+  const row = document.querySelector(`[data-os=${os}]`);
+  const fixed = row.querySelector('a');
+  if (fixed) promote(os, fixed.href);
+  load(repo).then(list => {
+    const asset = list.filter(r => !r.draft).flatMap(r => r.assets).find(a => pattern.test(a.name));
+    if (!asset) return;
+    const link = document.createElement('a');
+    link.className = 'pill small'; link.href = asset.browser_download_url; link.textContent = 'Baixar';
+    link.setAttribute('aria-label', `Baixar para ${NAMES[os]}, ${Math.round(asset.size / 1e6)} MB`);
+    row.lastElementChild.replaceWith(link);
+    promote(os, asset.browser_download_url);
+  });
+}
+</script>
+</body>
+</html>
