@@ -68,7 +68,7 @@ footer p+p{margin-top:10px}
 <div class="wrap">
 <header>
   <a class="logo" href="#"><img src="img/kino.png" alt="">Kino</a>
-  <a class="pill small" href="#baixar">Baixar</a>
+  <a class="pill small" href="#baixar">Todas as versões</a>
 </header>
 
 <main>
@@ -76,8 +76,7 @@ footer p+p{margin-top:10px}
   <h1>Filmes, séries e canais em um lugar só.</h1>
   <p>Na TV ou no computador, com a mesma conta. Você para em uma tela e continua na outra.</p>
   <div class="actions">
-    <a class="pill main" id="principal" href="#baixar">Escolher versão</a>
-    <a class="pill" id="outras" href="#baixar" hidden>Outras versões</a>
+    <a class="pill main" id="principal" href="#baixar">Ver versões</a>
   </div>
   <img class="shot" src="img/inicio.jpg" width="1440" height="900" alt="Início do Kino no computador, com Harry Potter no destaque">
 </div>
@@ -132,11 +131,13 @@ const mine = /Android/.test(ua) ? 'android' : /iPhone|iPad/.test(ua) ? null : /M
 const releases = {};
 const load = repo => releases[repo] || (releases[repo] = fetch(`https://api.github.com/repos/jrbatata/${repo}/releases?per_page=10`)
   .then(r => r.ok ? r.json() : []).catch(() => []));
+// O botão principal baixa direto o arquivo do aparelho de quem abriu a página.
+const main = document.getElementById('principal');
+if (mine) main.textContent = 'Baixar para ' + NAMES[mine];
 const promote = (os, url) => {
   if (os !== mine) return;
-  const main = document.getElementById('principal');
-  main.href = url; main.textContent = 'Baixar para ' + NAMES[os];
-  document.getElementById('outras').hidden = false;
+  main.href = url || '#baixar';
+  main.textContent = (url ? 'Baixar para ' : 'Em breve para ') + NAMES[os];
 };
 for (const [os, [repo, pattern]] of Object.entries(FILES)) {
   const row = document.querySelector(`[data-os=${os}]`);
@@ -144,7 +145,7 @@ for (const [os, [repo, pattern]] of Object.entries(FILES)) {
   if (fixed) promote(os, fixed.href);
   load(repo).then(list => {
     const asset = list.filter(r => !r.draft).flatMap(r => r.assets).find(a => pattern.test(a.name));
-    if (!asset) return;
+    if (!asset) { if (!fixed) promote(os, null); return; }
     const link = document.createElement('a');
     link.className = 'pill small'; link.href = asset.browser_download_url; link.textContent = 'Baixar';
     link.setAttribute('aria-label', `Baixar para ${NAMES[os]}, ${Math.round(asset.size / 1e6)} MB`);
